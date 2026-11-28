@@ -1,0 +1,141 @@
+---
+import { getCollection, render } from "astro:content";
+import { CalendarDays, Clock, ChevronRight } from "lucide-astro";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import RelatedArticles from "../../components/RelatedArticles.astro";
+
+export async function getStaticPaths() {
+    const articles = await getCollection(
+        "blog",
+        ({ data }) => !data.draft
+    );
+
+    return articles.map((article) => ({
+        params: { slug: article.id },
+        props: { article }
+    }));
+}
+
+const { article } = Astro.props;
+
+const { Content } = await render(article);
+
+const categorySlug = article.data.category
+    .toLowerCase()
+    .replace(/\s+/g, "-");
+
+const formattedDate = article.data.date.toLocaleDateString(
+    "en-US",
+    {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    }
+);
+---
+
+<BaseLayout
+    title={`${article.data.title} | Haven & Hue Living`}
+    description={article.data.description}
+>
+
+    <Navbar />
+
+    <main class="max-w-5xl mx-auto px-6 py-10">
+
+        <!-- Breadcrumb -->
+
+        <div class="flex flex-wrap items-center gap-2 text-sm text-gray-500 mb-8">
+
+            <a href="/" class="hover:text-olive">
+                Home
+            </a>
+
+            <ChevronRight size={14} />
+
+            <a
+                href={`/category/${categorySlug}`}
+                class="hover:text-olive"
+            >
+                {article.data.category}
+            </a>
+
+            <ChevronRight size={14} />
+
+            <span>Article</span>
+
+        </div>
+
+        <!-- Article Header -->
+
+        <header class="mb-8">
+
+            <span class="text-olive text-xs font-semibold uppercase tracking-widest">
+                {article.data.category}
+            </span>
+
+            <h1 class="text-4xl md:text-5xl leading-tight mt-4 mb-5">
+                {article.data.title}
+            </h1>
+
+            <p class="text-gray-600 text-lg leading-relaxed">
+                {article.data.description}
+            </p>
+
+            <div class="flex items-center flex-wrap gap-5 text-sm text-gray-500 mt-6">
+
+                <span class="flex items-center gap-2">
+                    <CalendarDays size={16} />
+                    {formattedDate}
+                </span>
+
+                <span class="flex items-center gap-2">
+                    <Clock size={16} />
+                    {article.data.readTime}
+                </span>
+
+            </div>
+
+        </header>
+
+        <!-- Cover Image -->
+
+        <img
+            src={article.data.image}
+            alt={article.data.title}
+            class="w-full aspect-video object-cover rounded-2xl mb-10"
+            fetchpriority="high"
+        />
+
+        <!-- Markdown Article Content -->
+
+        <article class="article-content max-w-3xl mx-auto">
+
+            <Content />
+
+        </article>
+
+        <!-- Article Tags -->
+
+        <div class="flex flex-wrap gap-3 max-w-3xl mx-auto mt-10">
+
+            {article.data.tags.map((tag) => (
+                <span class="bg-beige/50 text-olive text-sm px-4 py-2 rounded-full">
+                    {tag}
+                </span>
+            ))}
+
+        </div>
+
+    </main>
+    <RelatedArticles
+    currentId={article.id}
+    category={article.data.category}
+    />
+
+    <Footer />
+
+</BaseLayout>

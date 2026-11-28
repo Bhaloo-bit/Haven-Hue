@@ -1,0 +1,156 @@
+---
+import { getCollection } from "astro:content";
+import { ChevronRight } from "lucide-astro";
+
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import Navbar from "../../components/Navbar.astro";
+import Footer from "../../components/Footer.astro";
+import ArticleCard from "../../components/ArticleCard.astro";
+
+
+export async function getStaticPaths() {
+
+    const categories = [
+        "Living Room",
+        "Kitchen",
+        "Bedroom",
+        "Pooja Room",
+        "Balcony",
+        "Lighting",
+        "Furniture",
+        "Decor Ideas"
+    ];
+
+    const articles = await getCollection(
+        "blog",
+        ({ data }) => !data.draft
+    );
+
+    return categories.map((category) => ({
+
+        params: {
+            category: category.toLowerCase().replace(/\s+/g, "-")
+        },
+
+        props: {
+            category,
+            articles: articles
+                .filter(article => article.data.category === category)
+                .sort((a, b) =>
+                    b.data.date.getTime() - a.data.date.getTime()
+                )
+        }
+
+    }));
+}
+
+const { category, articles } = Astro.props;
+
+const description = `Discover beautiful ${category.toLowerCase()} designs, modern interiors and home decor inspiration.`;
+---
+
+<BaseLayout
+    title={`${category} Ideas | Haven & Hue Living`}
+    description={description}
+>
+
+    <Navbar />
+
+    <main class="max-w-7xl mx-auto px-6 py-10">
+
+        <!-- Breadcrumb -->
+
+        <div class="flex items-center gap-2 text-sm text-gray-500 mb-8">
+
+            <a href="/" class="hover:text-olive">
+                Home
+            </a>
+
+            <ChevronRight size={14} />
+
+            <span>{category}</span>
+
+        </div>
+
+        <!-- Category Header -->
+
+        <section class="bg-beige/50 rounded-2xl text-center px-6 py-14 mb-10">
+
+            <p class="text-xs uppercase tracking-widest text-olive mb-4">
+                Explore Inspiration
+            </p>
+
+            <h1 class="text-4xl md:text-5xl font-heading mb-5">
+                {category}
+            </h1>
+
+            <p class="max-w-xl mx-auto text-gray-600 leading-relaxed">
+                {description}
+            </p>
+
+        </section>
+
+        <!-- Article Count -->
+
+        <div class="mb-6 text-sm text-gray-500">
+
+            {articles.length}
+            {articles.length === 1 ? " article" : " articles"}
+
+        </div>
+
+        <!-- Articles -->
+
+        {articles.length > 0 ? (
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+                {articles.map((article) => (
+
+                    <ArticleCard
+                        title={article.data.title}
+                        image={article.data.image}
+                        category={article.data.category}
+                        date={article.data.date.toLocaleDateString("en-US", {
+                            month: "short",
+                            day: "numeric",
+                            year: "numeric"
+                        })}
+                        readTime={article.data.readTime}
+                        slug={article.id}
+                    />
+
+                ))}
+
+            </div>
+
+        ) : (
+
+            <div class="text-center py-20">
+
+                <h2 class="text-2xl font-heading mb-4">
+                    More Inspiration Coming Soon
+                </h2>
+
+                <p class="text-gray-500 mb-6">
+                    We are working on new ideas for this category.
+                </p>
+
+                <a
+                    href="/"
+                    class="inline-block bg-olive text-white px-6 py-3 rounded-full"
+                >
+                    Explore Other Ideas
+                </a>
+
+            </div>
+
+        )}
+
+    </main>
+     
+
+
+    <Footer />
+
+</BaseLayout>

@@ -1,0 +1,81 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+    title="About Us | Haven & Hue Living"
+    description="Discover the inspiration behind Haven & Hue Living."
+>
+
+    <Navbar />
+
+    <main class="max-w-5xl mx-auto px-6 py-16">
+
+        <section class="text-center mb-12">
+
+            <p class="text-olive uppercase tracking-widest text-xs mb-4">
+                Our Story
+            </p>
+
+            <h1 class="text-4xl md:text-6xl mb-6">
+                About Haven & Hue Living
+            </h1>
+
+            <p class="text-gray-600 text-lg leading-relaxed">
+                Beautiful spaces. Thoughtful living.
+                Timeless inspiration.
+            </p>
+
+        </section>
+
+        <img
+            src="/images/hero-living-room.webp"
+            alt="Elegant modern home interior"
+            class="w-full aspect-video object-cover rounded-2xl mb-12"
+        />
+
+        <article class="article-content max-w-3xl mx-auto">
+
+            <h2>Who We Are</h2>
+
+            <p>
+                Haven & Hue Living is an independent home decor
+                inspiration platform dedicated to beautiful interiors,
+                thoughtful design and comfortable living spaces.
+            </p>
+
+            <h2>Our Mission</h2>
+
+            <p>
+                We aim to make interior design inspiration accessible
+                to everyone, whether you are decorating a small
+                apartment or designing your dream home.
+            </p>
+
+            <h2>What You Will Find</h2>
+
+            <ul>
+                <li>Modern living room designs</li>
+                <li>Kitchen and bedroom inspiration</li>
+                <li>Beautiful Indian pooja room ideas</li>
+                <li>Apartment balcony makeovers</li>
+                <li>Furniture and lighting inspiration</li>
+            </ul>
+
+            <h2>Our Content</h2>
+
+            <p>
+                Our platform features design concepts, editorial
+                content and visual inspiration. Some visual concepts
+                may be created using AI-assisted tools.
+            </p>
+
+        </article>
+
+    </main>
+
+    <Footer />
+
+</BaseLayout>

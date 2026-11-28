@@ -1,0 +1,56 @@
+---
+import { Mail } from "lucide-astro";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+    title="Contact Us | Haven & Hue Living"
+    description="Get in touch with Haven & Hue Living."
+>
+
+    <Navbar />
+
+    <main class="max-w-4xl mx-auto px-6 py-16 min-h-[60vh]">
+
+        <section class="text-center mb-12">
+
+            <h1 class="text-4xl md:text-5xl mb-5">
+                Get in Touch
+            </h1>
+
+            <p class="text-gray-600">
+                Have a question, suggestion or collaboration idea?
+                We would love to hear from you.
+            </p>
+
+        </section>
+
+        <div class="bg-white border border-beige rounded-2xl p-10 text-center">
+
+            <Mail size={36} class="text-olive mx-auto mb-5" />
+
+            <h2 class="text-2xl mb-4">
+                Email Us
+            </h2>
+
+            <p class="text-gray-600 mb-6">
+                For general enquiries, feedback and business collaborations.
+            </p>
+
+            <a
+                href="mailto:YOUR_EMAIL_ADDRESS"
+                class="text-olive font-medium hover:underline"
+            >
+                ramneth761@gmail.com
+            </a>
+
+        </div>
+
+    </main>
+
+    <Footer />
+
+</BaseLayout>

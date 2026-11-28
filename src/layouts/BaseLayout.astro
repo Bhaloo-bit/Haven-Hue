@@ -4,24 +4,52 @@ import "../styles/global.css";
 interface Props {
     title?: string;
     description?: string;
+    image?: string;
+    type?: "website" | "article";
 }
 
 const {
     title = "Haven & Hue Living | Home Decor Inspiration",
-    description = "Discover beautiful home decor ideas, modern interiors, luxury living spaces and timeless design inspiration."
+    description = "Discover beautiful home decor ideas, modern interiors and timeless design inspiration.",
+    image = "/images/hero-living-room.webp",
+    type = "website"
 } = Astro.props;
+
+const siteURL = Astro.site ?? Astro.url.origin;
+
+const canonicalURL = new URL(
+    Astro.url.pathname,
+    siteURL
+);
+
+const imageURL = new URL(image, siteURL);
 ---
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+        <!-- SEO -->
+        <title>{title}</title>
         <meta name="description" content={description} />
         <meta name="theme-color" content="#FAF8F3" />
+        <link rel="canonical" href={canonicalURL.href} />
 
-        <title>{title}</title>
+        <!-- Open Graph -->
+        <meta property="og:type" content={type} />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={imageURL.href} />
+        <meta property="og:url" content={canonicalURL.href} />
+        <meta property="og:site_name" content="Haven & Hue Living" />
+
+        <!-- Twitter Cards -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
+        <meta name="twitter:image" content={imageURL.href} />
     </head>
 
     <body>

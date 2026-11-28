@@ -1,0 +1,64 @@
+---
+import { House, ArrowRight } from "lucide-astro";
+
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Navbar from "../components/Navbar.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<BaseLayout
+    title="Page Not Found | Haven & Hue Living"
+    description="Explore more home decor inspiration."
+>
+    <Navbar />
+
+    <main class="min-h-[65vh] flex items-center justify-center px-6 py-16">
+
+        <div class="max-w-xl text-center">
+
+            <House
+                size={64}
+                strokeWidth={1}
+                class="text-olive mx-auto mb-6"
+            />
+
+            <p class="text-sm text-olive tracking-widest mb-4">
+                ERROR 404
+            </p>
+
+            <h1 class="text-4xl md:text-5xl leading-tight mb-6">
+                Looks Like You've Lost Your Way
+            </h1>
+
+            <p class="text-gray-600 leading-relaxed mb-8">
+                This page may have moved or no longer exists.
+                Let's find some fresh inspiration.
+            </p>
+
+            <div class="flex flex-wrap justify-center gap-4">
+
+                <a
+                    href="/"
+                    class="bg-olive text-white px-6 py-3 rounded-full"
+                >
+                    Back to Home
+                </a>
+
+                <a
+                    href="/#trending"
+                    class="border border-olive text-olive px-6 py-3
+                    rounded-full inline-flex items-center gap-2"
+                >
+                    Explore Ideas
+                    <ArrowRight size={16} />
+                </a>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <Footer />
+
+</BaseLayout>
