@@ -1,0 +1,56 @@
+---
+import {
+    Sofa,
+    CookingPot,
+    BedDouble,
+    Flame,
+    Flower2,
+    Lamp,
+    Armchair,
+    Leaf
+} from "lucide-astro";
+
+const categories = [
+    { name: "Living Room", slug: "living-room", icon: Sofa },
+    { name: "Kitchen", slug: "kitchen", icon: CookingPot },
+    { name: "Bedroom", slug: "bedroom", icon: BedDouble },
+    { name: "Pooja Room", slug: "pooja-room", icon: Flame },
+    { name: "Balcony", slug: "balcony", icon: Flower2 },
+    { name: "Lighting", slug: "lighting", icon: Lamp },
+    { name: "Furniture", slug: "furniture", icon: Armchair },
+    { name: "Decor Ideas", slug: "decor-ideas", icon: Leaf }
+];
+---
+
+<section class="max-w-7xl mx-auto px-6 py-8">
+
+    <div class="grid grid-cols-4 lg:grid-cols-8 gap-3 md:gap-5">
+
+        {categories.map((category) => {
+            const Icon = category.icon;
+
+            return (
+                <a
+                    href={`/category/${category.slug}`}
+                    class="group flex flex-col items-center justify-center
+                    gap-3 bg-beige/40 rounded-2xl py-5 px-2
+                    hover:bg-beige transition-all duration-300"
+                >
+
+                    <Icon
+                        size={32}
+                        strokeWidth={1.5}
+                        class="text-olive group-hover:scale-110 transition-transform"
+                    />
+
+                    <span class="text-xs md:text-sm font-medium text-center">
+                        {category.name}
+                    </span>
+
+                </a>
+            );
+        })}
+
+    </div>
+
+</section>

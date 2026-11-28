@@ -1,0 +1,58 @@
+---
+import ArticleCard from "./ArticleCard.astro";
+
+const articles = [
+    {
+        title: "25 Modern TV Wall Design Ideas for a Stylish Living Room",
+        image: "/images/tv-wall.png",
+        category: "Living Room",
+        date: "Nov 28, 2026",
+        readTime: "8 min read",
+        slug: "modern-tv-wall-designs"
+    },
+    {
+        title: "20 Modern Kitchen Ideas for Your Dream Home",
+        image: "/images/kitchen.png",
+        category: "Kitchen",
+        date: "Nov 28, 2026",
+        readTime: "6 min read",
+        slug: "modern-kitchen-ideas"
+    },
+    {
+        title: "15 Luxury Pooja Room Designs for Indian Homes",
+        image: "/images/pooja-room.png",
+        category: "Pooja Room",
+        date: "Nov 28, 2026",
+        readTime: "7 min read",
+        slug: "luxury-pooja-room"
+    },
+    {
+        title: "20 Aesthetic Balcony Ideas for Apartments",
+        image: "/images/balcony.png",
+        category: "Balcony",
+        date: "Nov 28, 2026",
+        readTime: "6 min read",
+        slug: "aesthetic-balcony-ideas"
+    }
+];
+---
+
+<section id="trending" class="max-w-7xl mx-auto px-6 py-10 scroll-mt-24">
+
+    <div class="flex items-center justify-between mb-8">
+
+        <h2 class="text-3xl md:text-4xl font-heading border-l-4 border-olive pl-4">
+            Trending Ideas
+        </h2>
+
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        {articles.map((article) => (
+            <ArticleCard {...article} />
+        ))}
+
+    </div>
+
+</section>

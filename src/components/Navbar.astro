@@ -1,0 +1,108 @@
+
+---
+import { Search, Menu, X } from "lucide-astro";
+
+const navLinks = [
+    { name: "Home", href: "/" },
+    { name: "Living Room", href: "/category/living-room" },
+    { name: "Kitchen", href: "/category/kitchen" },
+    { name: "Bedroom", href: "/category/bedroom" },
+    { name: "Balcony", href: "/category/balcony" },
+    { name: "Pooja Room", href: "/category/pooja-room" }
+];
+---
+
+<header class="sticky top-0 z-50 bg-ivory/95 backdrop-blur-md border-b border-beige">
+
+    <nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+
+        <!-- Brand Logo -->
+        <a href="/" class="flex flex-col items-center">
+            <span class="font-heading text-2xl font-semibold tracking-tight">
+                Haven & Hue
+            </span>
+
+            <span class="text-[10px] tracking-[0.45em] text-olive">
+                LIVING
+            </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden lg:flex items-center gap-7">
+
+            {navLinks.map((link) => (
+                <a
+                    href={link.href}
+                    class="text-sm font-medium hover:text-olive transition-colors"
+                >
+                    {link.name}
+                </a>
+            ))}
+
+        </div>
+
+        <!-- Navigation Actions -->
+        <div class="flex items-center gap-5">
+
+            <a
+                href="/search"
+                aria-label="Search articles"
+                class="hover:text-olive transition-colors"
+            >
+                <Search size={21} strokeWidth={1.5} />
+            </a>
+
+            <button
+                id="menu-button"
+                class="lg:hidden"
+                aria-label="Toggle navigation menu"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+            >
+                <Menu id="open-icon" size={25} />
+                <X id="close-icon" size={25} class="hidden" />
+            </button>
+
+        </div>
+
+    </nav>
+
+    <!-- Mobile Navigation -->
+    <div
+        id="mobile-menu"
+        class="hidden lg:hidden border-t border-beige px-6 py-5"
+    >
+
+        {navLinks.map((link) => (
+            <a
+                href={link.href}
+                class="block py-3 text-sm hover:text-olive"
+            >
+                {link.name}
+            </a>
+        ))}
+
+    </div>
+
+</header>
+
+<script>
+    const menuButton = document.getElementById("menu-button");
+    const mobileMenu = document.getElementById("mobile-menu");
+    const openIcon = document.getElementById("open-icon");
+    const closeIcon = document.getElementById("close-icon");
+
+    menuButton?.addEventListener("click", () => {
+        const expanded =
+            menuButton.getAttribute("aria-expanded") === "true";
+
+        menuButton.setAttribute(
+            "aria-expanded",
+            String(!expanded)
+        );
+
+        mobileMenu?.classList.toggle("hidden");
+        openIcon?.classList.toggle("hidden");
+        closeIcon?.classList.toggle("hidden");
+    });
+</script>

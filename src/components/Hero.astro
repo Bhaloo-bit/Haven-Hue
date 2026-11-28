@@ -1,0 +1,60 @@
+---
+import { ArrowRight } from "lucide-astro";
+---
+
+<section class="relative min-h-115 overflow-hidden flex items-center">
+
+    <!-- Background Image -->
+    <img
+        src="/images/hero-living-room.jpg"
+        alt="Luxury modern living room with warm ambient lighting"
+        class="absolute inset-0 w-full h-full object-cover object-center"
+        fetchpriority="high"
+    />
+
+    <!-- Gradient Overlay-->
+    <!-- Gradient Overlay -->
+    <div
+        class="absolute inset-0 pointer-events-none"
+        style="background: linear-gradient(
+            to right,
+            rgba(250, 248, 243, 0.98) 0%,
+            rgba(250, 248, 243, 0.90) 15%,
+            rgba(250, 248, 243, 0.65) 25%,
+            rgba(250, 248, 243, 0) 38%
+        );"
+    ></div>
+  
+<div class="absolute inset-0 bg-linear-to-r from-ivory via-ivory/85 to-transparent"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-6 py-16">
+
+        <div class="max-w-md">
+
+            <p class="text-xs font-semibold tracking-[0.3em] uppercase mb-5">
+                Home Decor Inspiration
+            </p>
+
+            <h1 class="text-4xl md:text-6xl font-heading font-medium leading-[1.12] mb-5">
+                Transform Your Home with Timeless Design
+            </h1>
+
+            <p class="text-base md:text-lg leading-relaxed max-w-md mb-8">
+                Discover modern interiors, cozy spaces, smart decor ideas,
+                and inspiration for every corner of your home.
+            </p>
+
+            <a
+                href="#trending"
+                class="inline-flex items-center gap-3 bg-olive text-white px-7 py-3.5 rounded-full hover:bg-olive/90 transition-colors"
+            >
+                Explore Ideas
+                <ArrowRight size={18} />
+            </a>
+
+        </div>
+
+    </div>
+
+</section>

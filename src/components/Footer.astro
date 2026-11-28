@@ -1,0 +1,123 @@
+---
+const categories = [
+    { name: "Living Room", slug: "living-room" },
+    { name: "Kitchen", slug: "kitchen" },
+    { name: "Bedroom", slug: "bedroom" },
+    { name: "Pooja Room", slug: "pooja-room" },
+    { name: "Balcony", slug: "balcony" },
+    { name: "Lighting", slug: "lighting" }
+];
+
+const information = [
+    { name: "About Us", href: "/about" },
+    { name: "Contact Us", href: "/contact" },
+    { name: "Privacy Policy", href: "/privacy-policy" },
+    { name: "Terms of Use", href: "/terms" }
+];
+
+const year = new Date().getFullYear();
+---
+
+<footer class="bg-[#292E24] text-ivory mt-16">
+
+    <div class="max-w-7xl mx-auto px-6 py-14">
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+            <!-- Brand -->
+
+            <div>
+                <a href="/">
+                    <h2 class="font-heading text-3xl">
+                        Haven & Hue
+                    </h2>
+
+                    <span class="text-xs tracking-[0.45em] text-beige">
+                        LIVING
+                    </span>
+                </a>
+
+                <p class="text-sm text-gray-300 leading-relaxed mt-5">
+                    Beautiful spaces. Thoughtful living.
+                    Discover timeless interior design and
+                    home decor inspiration.
+                </p>
+            </div>
+
+            <!-- Categories -->
+
+            <div>
+                <h3 class="font-body font-semibold mb-5">
+                    Explore
+                </h3>
+
+                <div class="flex flex-col gap-3">
+                    {categories.map((category) => (
+                        <a
+                            href={`/category/${category.slug}`}
+                            class="text-sm text-gray-300 hover:text-white transition-colors"
+                        >
+                            {category.name}
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <!-- Information -->
+
+            <div>
+                <h3 class="font-body font-semibold mb-5">
+                    Information
+                </h3>
+
+                <div class="flex flex-col gap-3">
+                    {information.map((item) => (
+                        <a
+                            href={item.href}
+                            class="text-sm text-gray-300 hover:text-white transition-colors"
+                        >
+                            {item.name}
+                        </a>
+                    ))}
+                </div>
+            </div>
+
+            <!-- Social Media -->
+
+            <div>
+                <h3 class="font-body font-semibold mb-5">
+                    Follow Us
+                </h3>
+
+                <p class="text-sm text-gray-300 mb-4">
+                    Discover more home decor inspiration
+                    on Pinterest.
+                </p>
+
+                <a
+                    href="https://www.pinterest.com/thehavenhue/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center border border-beige/40
+                    rounded-full px-5 py-2 text-sm
+                    hover:bg-ivory hover:text-charcoal transition-colors"
+                >
+                    Pinterest
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Copyright -->
+
+        <div class="border-t border-white/15 mt-12 pt-6 text-center">
+
+            <p class="text-xs text-gray-400">
+                © {year} Haven & Hue Living. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
